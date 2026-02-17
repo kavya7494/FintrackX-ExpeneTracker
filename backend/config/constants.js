@@ -1,0 +1,43 @@
+module.exports = {
+  jwt: {
+    accessSecret: process.env.JWT_ACCESS_SECRET || 'fintrackx-access-secret-key',
+    refreshSecret: process.env.JWT_REFRESH_SECRET || 'fintrackx-refresh-secret-key',
+    accessExpiry: '15m',
+    refreshExpiry: '7d',
+  },
+  email: {
+    host: process.env.EMAIL_HOST || 'smtp.gmail.com',
+    port: parseInt(process.env.EMAIL_PORT, 10) || 587,
+    user: process.env.EMAIL_USER || '',
+    pass: process.env.EMAIL_PASS || '',
+    from: process.env.EMAIL_FROM || 'FinTrack X <noreply@fintrackx.com>',
+  },
+  client: {
+    url: process.env.CLIENT_URL || 'http://localhost:5173',
+  },
+  rateLimit: {
+    windowMs: 15 * 60 * 1000,
+    max: 20,
+  },
+  categories: [
+    'Food & Dining',
+    'Transportation',
+    'Shopping',
+    'Entertainment',
+    'Utilities',
+    'Healthcare',
+    'Education',
+    'Rent',
+    'Salary',
+    'Freelance',
+    'Investments',
+    'Groceries',
+    'Travel',
+    'Insurance',
+    'Subscriptions',
+    'Gifts',
+    'Personal Care',
+    'Other',
+  ],
+  walletTypes: ['bank', 'upi', 'credit_card', 'cash'],
+};
